@@ -7,3 +7,5 @@ Welcome to the typewritten wiki!
 - [Disable git fetching](https://github.com/reobin/typewritten/wiki/Disable-git-fetching)
 - [Return code](https://github.com/reobin/typewritten/wiki/Return-code)
 - [Credits](https://github.com/reobin/typewritten/wiki/Credits)
+
+Would like to [contribute](https://github.com/reobin/typewritten/wiki/Contributing)?
