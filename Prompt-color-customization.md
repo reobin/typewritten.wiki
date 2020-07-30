@@ -1,5 +1,3 @@
-# Prompt color customization
-
 All colors on the prompt are customizable. If colors for a section is not defined, the default one is used.
 
 ## How to configure colors
