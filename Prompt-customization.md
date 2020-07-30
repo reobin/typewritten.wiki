@@ -1,4 +1,4 @@
-# Prompt customization
+Here lie all the options related to how or where the information is displayed on the prompt.
 
 Click on an option's name to see more info.
 
