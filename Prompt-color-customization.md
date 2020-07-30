@@ -1,24 +1,19 @@
 All colors on the prompt are customizable. If colors for a section is not defined, the default one is used.
 
+**[Jump to examples](#examples)**
+
 ## How to configure colors
 
 Colors are configured through a single environment variable named `TYPEWRITTEN_COLORS`.
 
 Color for a section is configured with key, being the section, and value being the color value. The two are separated by a colon (`:`).
 
-### Examples
+For multiple custom colors, separate the key-values with semicolons (`;`).
 
-Here are some examples of configuring colors for the prompt:
-
-**symbol red instead of default blue**
-
+A simple example would be:
 ```bash
-export TYPEWRITTEN_COLORS="symbol:red"
-```
-
-**multiple colors configuration**
-
-```bash
+# symbol -> red
+# current_directory -> yellow
 export TYPEWRITTEN_COLORS="symbol:red;current_directory:yellow"
 ```
 
@@ -36,17 +31,7 @@ Supported color values are either one of the 8 named colors (the displayed color
 - cyan
 - white
 
-Color numbers 0–255 for terminal emulators are also supported. Here is [a chart of said colors](https://upload.wikimedia.org/wikipedia/commons/1/15/Xterm_256color_chart.svg)
-
 ## Sections and their default value
-
-prompt
-virtualenv
-branch
-current_directory
-git home
-all git status elements
-arrow
 
 | Section               | Description                                                                                          | Default value |
 | --------------------- | ---------------------------------------------------------------------------------------------------- | ------------- |
@@ -73,3 +58,28 @@ arrow
 | `git_status_ahead`    | The displayed `\|•` symbol coming from git status. (branch is ahead of origin)                       | `blue`        |
 | `git_status_behind`   | The displayed `•\|` symbol coming from git status. (branch is behind of origin)                      | `blue`        |
 | `git_status_stash`    | The displayed `$` symbol coming from git status.                                                     | `yellow`      |
+
+## Examples
+
+Here are some examples of configuring colors (and more) for the prompt:
+
+### Example #1
+```bash
+export TYPEWRITTEN_SYMBOL="#"
+export TYPEWRITTEN_COLORS="symbol:red;current_directory:red;arrow:black;git_branch:red;prompt:black"
+```
+![example #1](https://github.com/reobin/typewritten/raw/master/media/configuration_examples/bash.png)
+
+### Example #2
+```bash
+export TYPEWRITTEN_PROMPT_LAYOUT="pure"
+export TYPEWRITTEN_COLORS="current_directory:blue;arrow:yellow;git_branch:blue;symbol:yellow"
+```
+![example #2](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/pure.png)
+
+### Example #3 (wrong format)
+```bash
+export TYPEWRITTEN_PROMPT_LAYOUT="half_pure"
+export TYPEWRITTEN_COLORS=";wrong_format:" # default values will be used
+```
+![example #3](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/half_pure.png)
