@@ -2,36 +2,58 @@ All colors on the prompt are customizable. If colors for a section is not define
 
 **[Jump to examples](#examples)**
 
-## How to configure colors
+## How to configure general colors (`TYPEWRITTEN_COLOR_MAPPINGS`)
 
-Colors are configured through a single environment variable named `TYPEWRITTEN_COLORS`.
+To ease the process of changing around the colors in typewritten, semantic names have been given to groups of sections.
 
-Color for a section is configured with key, being the section, and value being the color value. The two are separated by a colon (`:`).
+| Name             | Section                                                                                      | Default value |
+| ---------------- | -------------------------------------------------------------------------------------------- | ------------- |
+| `primary`        | The current directory and git branch.                                                        | `magenta`     |
+| `secondary`      | The prompt symbol.                                                                           | `blue`        |
+| `accent`         | The arrow, the host-user connector and the right prompt prefix.                              | `default`     |
+| `info_negative`  | The symbol when there is an error, the return error code, and the git status deleted symbol. | `red`         |
+| `info_positive`  | The git status staged symbol.                                                                | `green`       |
+| `info_neutral_1` | The host, the user, the virtualenv, and the git status stash and modified symbols.           | `yellow`      |
+| `info_neutral_2` | The git status new, diverged, ahead and behind symbols                                       | `blue`        |
+| `info_special`   | The git status renamed and unmerged symbols.                                                 | `cyan`        |
+
+### Variable format
+
+These colors are configured through an environment variable named `TYPEWRITTEN_COLOR_MAPPINGS`.
+
+Color for a semantic group is configured with key, being the group, and value being the color value. The two are separated by a colon (`:`).
 
 For multiple custom colors, separate the key-values with semicolons (`;`).
 
 A simple example would be:
+
 ```bash
-# symbol -> red
-# current_directory -> yellow
-export TYPEWRITTEN_COLORS="symbol:red;current_directory:yellow"
+# primary -> red
+# current_directory -> #008080
+export TYPEWRITTEN_COLOR_MAPPINGS="primary:red;secondary:#008080"
 ```
 
 ### Supported colors
 
-Supported color values are either one of the 8 named colors (the displayed color will follow your terminal color scheme):
+- HEX colors (i.e.: `#008080`)
+- 256 (xterm)
+- `default` (foreground color)
+- `black`
+- `red`
+- `green`
+- `yellow`
+- `blue`
+- `magenta`
+- `cyan`
+- `white`
 
-- default (foreground color)
-- black
-- red
-- green
-- yellow
-- blue
-- magenta
-- cyan
-- white
+Named colors will follow your terminal color scheme.
 
-## Sections and their default value
+## Customize the color of a single section (`TYPEWRITTEN_COLOR`)
+
+To change the color of a single section, regardless of its semantic group, the `TYPEWRITTEN_COLORS` variable is used.
+
+Both `TYPEWRITTEN_COLORS` and `TYPEWRITTEN_COLOR_MAPPINGS` use the same [format](#variable-format). Only the key values are different.
 
 | Section               | Description                                                                                          | Default value |
 | --------------------- | ---------------------------------------------------------------------------------------------------- | ------------- |
@@ -59,27 +81,44 @@ Supported color values are either one of the 8 named colors (the displayed color
 | `git_status_behind`   | The displayed `•\|` symbol coming from git status. (branch is behind of origin)                      | `blue`        |
 | `git_status_stash`    | The displayed `$` symbol coming from git status.                                                     | `yellow`      |
 
+Note: `TYPEWRITTEN_COLORS` values will always override the ones of `TYPEWRITTEN_COLOR_MAPPINGS`
+
 ## Examples
 
 Here are some examples of configuring colors (and more) for the prompt:
 
-### Example #1
+### Example #1 (Dracula)
+
 ```bash
-export TYPEWRITTEN_SYMBOL="#"
-export TYPEWRITTEN_COLORS="symbol:red;current_directory:red;arrow:black;git_branch:red;prompt:black"
+export TYPEWRITTEN_COLOR_MAPPINGS="primary:#9580FF;secondary:#8AFF80;accent:#FFFF80;info_negative:#FF80BF;info_positive:#8AFF80;info_neutral_1:#FF9580;info_neutral_2:#FFFF80;info_special:#80FFEA"
 ```
-![example #1](https://github.com/reobin/typewritten/raw/master/media/configuration_examples/bash.png)
+
+![example #1](https://github.com/reobin/typewritten/raw/master/media/configuration_examples/dracula.png)
 
 ### Example #2
+
+```bash
+export TYPEWRITTEN_SYMBOL="#"
+export TYPEWRITTEN_COLOR_MAPPINGS="primary:red;secondary:red;accent:black;foreground:black"
+```
+
+![example #2](https://github.com/reobin/typewritten/raw/master/media/configuration_examples/bash.png)
+
+### Example #3
+
 ```bash
 export TYPEWRITTEN_PROMPT_LAYOUT="pure"
-export TYPEWRITTEN_COLORS="current_directory:blue;arrow:yellow;git_branch:blue;symbol:yellow"
+export TYPEWRITTEN_COLOR_MAPPINGS="primary:blue"
+export TYPEWRITTEN_COLORS="arrow:yellow;symbol:yellow"
 ```
-![example #2](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/pure.png)
 
-### Example #3 (wrong format)
+![example #3](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/pure.png)
+
+### Example #4 (wrong format)
+
 ```bash
 export TYPEWRITTEN_PROMPT_LAYOUT="half_pure"
 export TYPEWRITTEN_COLORS=";wrong_format:" # default values will be used
 ```
-![example #3](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/half_pure.png)
+
+![example #4](https://github.com/reobin/typewritten/blob/master/media/configuration_examples/half_pure.png)
